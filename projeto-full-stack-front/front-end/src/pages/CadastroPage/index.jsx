@@ -9,8 +9,6 @@ export default function CadastroPage() {
     const [senha, setSenha] = useState('');
     const [estaEnviando, setEstaEnviando] = useState(false);
 
-
-    // Limpa os campos do formulário
     function limparCampoDoFormulario() {
         setNome('');
         setEmail('');
@@ -18,28 +16,32 @@ export default function CadastroPage() {
     }
 
     async function enviarFormulario (event) {
-        // Evita o comportamento padrão do formulário (recarregar a página)
         event.preventDefault();
+        
+        // 🌟 MUDANÇA 1: Garante que nenhum elemento pai interfira na ação do formulário
+        event.stopPropagation();
+        
         setEstaEnviando(true);
 
         const dadosDoFormulario = {nome, email, senha};
 
         try {
-            const resposta = await api.post('/usuarios', dadosDoFormulario);
+            await api.post('/usuarios', dadosDoFormulario);
 
             // Se der certo
-
-            toast.success(resposta.data.mensagem)
-            limparCampoDoFormulario()
+            toast.success("Usuário cadastrado com sucesso!");
+            
+            // Limpa os campos após a mensagem ser disparada
+            limparCampoDoFormulario();
         } catch (erro) {
             // Se der errado
             const mensagemDoServidor = erro?.response?.data?.mensagem || 'Ocorreu um erro inesperado. Tente novamente mais tarde.';
             toast.error(mensagemDoServidor);
         } finally {
-            //Executa sempre, independente do resultado
             setEstaEnviando(false);
         }
     }
+
     return (
         <div className="cadastro-page">
             <form onSubmit={enviarFormulario}>
@@ -51,9 +53,10 @@ export default function CadastroPage() {
                         placeholder='Ex.: Maria Silva'
                         value={nome}
                         onChange={(e) => setNome(e.target.value)}
-                        />
-                        </div>
-                    <div className='grupo-form'>
+                        required // 🌟 DICA extra: evita enviar campos vazios
+                    />
+                </div>
+                <div className='grupo-form'>
                     <label htmlFor="campo-email">Email:</label>
                     <input
                         id="campo-email"
@@ -61,7 +64,8 @@ export default function CadastroPage() {
                         placeholder='Ex.: maria.silva@example.com'
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        />
+                        required
+                    />
                 </div>
                 <div className='grupo-form'>
                     <label htmlFor="campo-senha">Senha:</label>
@@ -71,7 +75,8 @@ export default function CadastroPage() {
                         placeholder='Ex.: 123456'
                         value={senha}
                         onChange={(e) => setSenha(e.target.value)}
-                        />
+                        required
+                    />
                 </div>
 
                 <button type="submit" disabled={estaEnviando}>
@@ -79,5 +84,5 @@ export default function CadastroPage() {
                 </button>
             </form>
         </div>
-        )
-    }
+    );
+}

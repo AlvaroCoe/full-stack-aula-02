@@ -1,13 +1,14 @@
-import { Route, Routes } from 'react-router-dom'
-import './App.css'
-import Footer from './components/Footer'
-import Header from './components/Header'
-import CadastroPage from './pages/CadastroPage'
-import HomePage from './pages/HomePage'
-import ListaUsuarioPage from './pages/ListaUsuarioPage'
+import { Route, Routes } from 'react-router-dom';
+import './App.css';
+import Footer from './components/Footer';
+import Header from './components/Header';
+import CadastroPage from './pages/CadastroPage';
+import HomePage from './pages/HomePage';
+import ListaUsuarioPage from './pages/ListaUsuarioPage';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
-
   return (
     <>
       <Header />
@@ -19,8 +20,11 @@ function App() {
           </Routes>
       </main>
       <Footer />
+      
+      {/* 🌟 MUDANÇA AQUI: Adicionado o container para os balões aparecerem! */}
+      <ToastContainer position="top-right" autoClose={3000} />
     </>
   )
 }
 
-export default App
+export default App;
